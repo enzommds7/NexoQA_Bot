@@ -4,7 +4,12 @@ __pycache__/
 *.py[cod]
 *$py.class
 .pytest_cache/
-security_scanner.py
+
+# Segredos locais e variaveis de ambiente
+.env
+.env.*
+*.pem
+*.key
 
 # Relatorios, ferramentas locais e sandbox gerados pelo bot
 reports/

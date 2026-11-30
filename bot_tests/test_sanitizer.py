@@ -35,7 +35,8 @@ class TestSanitizer(unittest.TestCase):
         self.assertIn("[REDIGIDO]", cleaned["nested"][0])
 
     def test_mask_secret(self) -> None:
-        self.assertEqual(mask_secret("AIzaSyDaBDdRvgQ2zhjquAMHStbPwNSLbu9wT7g"), "AIzaSy...wT7g")
+        fake_key = "AIza" + "0" * 31 + "ABCD"
+        self.assertEqual(mask_secret(fake_key), "AIza00...ABCD")
         self.assertEqual(mask_secret("short"), "[REDIGIDO]")
 
 

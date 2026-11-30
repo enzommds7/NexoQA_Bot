@@ -54,8 +54,9 @@ packages:
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
             (root / "lib").mkdir()
+            fake_fb_key = "AIza" + "0" * 31 + "TEST"
             (root / "lib" / "firebase_options.dart").write_text(
-                "const apiKey = 'AIzaSyDaBDdRvgQ2zhjquAMHStbPwNSLbu9wT7g';\n",
+                f"const apiKey = '{fake_fb_key}';\n",
                 encoding="utf-8",
             )
             manifest_dir = root / "android" / "app" / "src" / "main"
@@ -173,8 +174,9 @@ packages:
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
             (root / "lib").mkdir()
+            fake_token = "ghp_" + "a" * 36
             (root / "lib" / "bad.dart").write_text(
-                'const k = "ghp_1234567890abcdef1234567890abcdef1234";\n',
+                f'const k = "{fake_token}";\n',
                 encoding="utf-8",
             )
             scanner = SecurityScanner(root, "br.univali.nexofuture.nexo_future_app")
