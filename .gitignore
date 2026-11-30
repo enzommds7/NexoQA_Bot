@@ -4,6 +4,7 @@ __pycache__/
 *.py[cod]
 *$py.class
 .pytest_cache/
+security_scanner.py
 
 # Relatorios, ferramentas locais e sandbox gerados pelo bot
 reports/
